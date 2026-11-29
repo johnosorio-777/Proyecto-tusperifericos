@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo - TusPeriféricos</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="catalogo.css">
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <h2 class="logo">🎮 TusPeriféricos</h2>
+
+    <nav>
+        <a href="dashboard.html" class="menu-item">🏠 Inicio</a>
+        <a href="catalogo.html" class="menu-item active">🛍️ Catálogo</a>
+        <a href="productos.html" class="menu-item">🖱️ Productos</a>
+        <a href="pcArmados.html" class="menu-item">💻 PC Armados</a>
+        <a href="carrito.html" class="menu-item">🛒 Carrito</a>
+        <a href="#" class="menu-item" id="btnSalir">🚪 Cerrar sesión</a>
+    </nav>
+</aside>
+
+<main class="contenido">
+
+    <section class="seccion activa">
+        <h1>Catálogo</h1>
+
+        <div class="filtros">
+            <input type="text" id="buscarInput" placeholder="Buscar por nombre...">
+
+            <select id="filtroCategoria">
+                <option value="">Todas las categorías</option>
+                <option value="Mouse">Mouse</option>
+                <option value="Teclado">Teclado</option>
+                <option value="Audífonos">Audífonos</option>
+                <option value="Monitor">Monitor</option>
+                <option value="Componentes">Componentes</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </div>
+
+        <p id="mensajeVacio" class="vacio">No hay productos para mostrar.</p>
+
+        <div class="lista" id="listaCatalogo"></div>
+    </section>
+
+</main>
+
+<script src="js/datos.js"></script>
+<script src="js/salir.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>

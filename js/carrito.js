@@ -154,14 +154,19 @@ function iniciarCarrito() {
             total = total + Number(carrito[i].precio) * cantidad;
         }
 
-        const pedidos = leer("pedidos");
-        pedidos.push({
-            fecha: new Date().toLocaleDateString("es-CL"),
-            cliente: sesion.email,
-            pago: document.getElementById("pagoSelect").value,
-            total: total
-        });
-        guardar("pedidos", pedidos);
+        const productos = leer("productos");
+        for (let i = 0; i < carrito.length; i++) {
+            for (let j = 0; j < productos.length; j++) {
+                if (productos[j].nombre === carrito[i].nombre) {
+                    let cantidad = 1;
+                    if (carrito[i].cantidad) {
+                        cantidad = carrito[i].cantidad;
+                    }
+                    productos[j].stock = Math.max(0, productos[j].stock - cantidad);
+                }
+            }
+        }
+        guardar("productos", productos);
         guardar("carrito", []);
 
         alert("Compra realizada. Total: $" + total.toLocaleString("es-CL"));
