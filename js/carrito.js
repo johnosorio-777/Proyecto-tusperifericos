@@ -167,6 +167,14 @@ function iniciarCarrito() {
             }
         }
         guardar("productos", productos);
+        const pedidos = leer("pedidos");
+        pedidos.push({
+            fecha: new Date().toLocaleDateString("es-CL"),
+            cliente: sesion.email,
+            pago: document.getElementById("pagoSelect").value,
+            total: total
+        });
+        guardar("pedidos", pedidos);
         guardar("carrito", []);
 
         alert("Compra realizada. Total: $" + total.toLocaleString("es-CL"));
