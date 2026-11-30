@@ -1,0 +1,31 @@
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 320px;
+    margin-bottom: 30px;
+}
+
+.formulario input {
+    padding: 8px;
+    border: 1px solid #d1d5db;
+}
+
+.formulario input:disabled {
+    background-color: #e5e7eb;
+    color: grey;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 15%;
+    left: 40%;
+    width: 340px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
