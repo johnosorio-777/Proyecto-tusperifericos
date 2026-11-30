@@ -6,7 +6,7 @@ function leer(nombre) {
     return lista;
 }
 
-// Devuelve cuántas unidades de un producto ya están en el carrito
+
 function cantidadEnCarrito(nombre) {
     const carrito = leer("carrito");
     for (let i = 0; i < carrito.length; i++) {
@@ -21,7 +21,7 @@ function cantidadEnCarrito(nombre) {
 }
 
 function iniciarCatalogo() {
-    // VALIDACIÓN 1: hay que haber iniciado sesión
+   
     const sesion = JSON.parse(localStorage.getItem("usuarioActivo"));
     if (sesion === null) {
         alert("Debes iniciar sesión para ver el catálogo");
@@ -35,13 +35,13 @@ function iniciarCatalogo() {
     const filtroCategoria = document.getElementById("filtroCategoria");
 
     function agregar(producto) {
-        // VALIDACIÓN 2: no se puede comprar un producto agotado
+       
         if (producto.stock <= 0) {
             alert("Este producto está agotado");
             return;
         }
 
-        // VALIDACIÓN 3: no se puede pedir más unidades que el stock
+       
         if (cantidadEnCarrito(producto.nombre) >= producto.stock) {
             alert("Ya tienes en el carrito todo el stock disponible (" + producto.stock + ")");
             return;

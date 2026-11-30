@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi perfil - TusPeriféricos</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="usuario.css">
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <h2 class="logo">🎮 TusPeriféricos</h2>
+
+    <nav>
+        <a href="dashboard.html" class="menu-item">🏠 Inicio</a>
+        <a href="catalogo.html" class="menu-item">🛍️ Catálogo</a>
+        <a href="productos.html" class="menu-item">🖱️ Productos</a>
+        <a href="pcArmados.html" class="menu-item">💻 PC Armados</a>
+        <a href="carrito.html" class="menu-item">🛒 Carrito</a>
+        <a href="usuario.html" class="menu-item active">👤 Mi perfil</a>
+        <a href="#" class="menu-item" id="btnSalir">🚪 Cerrar sesión</a>
+    </nav>
+</aside>
+
+<main class="contenido">
+
+    <section class="seccion activa">
+        <h1>Mi perfil</h1>
+
+        <h2>Mis datos</h2>
+        <form id="formularioDatos" class="formulario">
+            <label for="correoInput">Correo</label>
+            <input type="text" id="correoInput" disabled>
+
+            <label for="nombreInput">Nombre</label>
+            <input type="text" id="nombreInput" placeholder="Tu nombre">
+
+            <label for="telefonoInput">Teléfono</label>
+            <input type="text" id="telefonoInput" placeholder="9 dígitos, ej: 912345678">
+
+            <button type="submit">Guardar datos</button>
+        </form>
+
+                <button id="abrirModal">Cambiar contraseña</button>
+
+        <div id="modalClave" class="modal">
+            <h2>Cambiar contraseña</h2>
+            <form id="formularioClave" class="formulario">
+                <label for="claveActual">Contraseña actual</label>
+                <input type="password" id="claveActual">
+
+                <label for="claveNueva">Contraseña nueva</label>
+                <input type="password" id="claveNueva" placeholder="Mínimo 6 caracteres">
+
+                <label for="claveRepetida">Repite la contraseña nueva</label>
+                <input type="password" id="claveRepetida">
+
+                <button type="submit">Guardar contraseña</button>
+            </form>
+            <button id="cerrarModal">Cerrar</button>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/salir.js"></script>
+<script src="js/usuario.js"></script>
+</body>
+</html>
