@@ -10,6 +10,18 @@ function guardar(nombre, lista) {
     localStorage.setItem(nombre, JSON.stringify(lista));
 }
 
+// Devuelve el stock del producto, o null si no tiene control de stock
+// (por ejemplo los PC armados, que no están en la lista de productos).
+function stockDisponible(nombre) {
+    const productos = leer("productos");
+    for (let i = 0; i < productos.length; i++) {
+        if (productos[i].nombre === nombre) {
+            return Number(productos[i].stock);
+        }
+    }
+    return null;
+}
+
 function iniciarCarrito() {
     const sesion = JSON.parse(localStorage.getItem("usuarioActivo"));
 
@@ -77,6 +89,12 @@ function iniciarCarrito() {
                 cambiarCantidad(i, 1);
             });
 
+            const stock = stockDisponible(item.nombre);
+            if (stock !== null && cantidad >= stock) {
+                botonMas.disabled = true;
+                botonMas.title = "Stock máximo: " + stock;
+            }
+
             contenedor.appendChild(botonMenos);
             contenedor.appendChild(numero);
             contenedor.appendChild(botonMas);
@@ -113,6 +131,14 @@ function iniciarCarrito() {
         }
         cantidad = cantidad + cambio;
 
+        if (cambio > 0) {
+            const stock = stockDisponible(carrito[posicion].nombre);
+            if (stock !== null && cantidad > stock) {
+                alert("Ya tienes en el carrito todo el stock disponible (" + stock + ")");
+                return;
+            }
+        }
+
         if (cantidad < 1) {
             carrito.splice(posicion, 1);
         } else {
@@ -143,6 +169,23 @@ function iniciarCarrito() {
         if (carrito.length === 0) {
             alert("El carrito está vacío");
             return;
+        }
+
+        for (let i = 0; i < carrito.length; i++) {
+            let cantidad = 1;
+            if (carrito[i].cantidad) {
+                cantidad = carrito[i].cantidad;
+            }
+            const stock = stockDisponible(carrito[i].nombre);
+
+            if (stock !== null && stock <= 0) {
+                alert(carrito[i].nombre + " está agotado. Quítalo del carrito para continuar");
+                return;
+            }
+            if (stock !== null && cantidad > stock) {
+                alert(carrito[i].nombre + ": solo hay " + stock + " en stock y tienes " + cantidad + " en el carrito");
+                return;
+            }
         }
 
         let total = 0;
