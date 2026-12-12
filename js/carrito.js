@@ -10,8 +10,7 @@ function guardar(nombre, lista) {
     localStorage.setItem(nombre, JSON.stringify(lista));
 }
 
-// Devuelve el stock del producto, o null si no tiene control de stock
-// (por ejemplo los PC armados, que no están en la lista de productos).
+
 function stockDisponible(nombre) {
     const productos = leer("productos");
     for (let i = 0; i < productos.length; i++) {
@@ -88,12 +87,6 @@ function iniciarCarrito() {
             botonMas.addEventListener("click", function () {
                 cambiarCantidad(i, 1);
             });
-
-            const stock = stockDisponible(item.nombre);
-            if (stock !== null && cantidad >= stock) {
-                botonMas.disabled = true;
-                botonMas.title = "Stock máximo: " + stock;
-            }
 
             contenedor.appendChild(botonMenos);
             contenedor.appendChild(numero);
